@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Language Translation Tool</title>
+
+<style>
+    body {
+        background: #eef1f5;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    textarea {
+        width: 100%;
+        height: 100px;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    select, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 6px;
+        border: none;
+    }
+
+    button {
+        background: #007bff;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>AI Language Translation Tool</h2>
+
+    <textarea id="inputText" placeholder="Enter text to translate..."></textarea>
+
+    <label>Source Language:</label>
+    <select id="sourceLang">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="te">Telugu</option>
+        <option value="ta">Tamil</option>
+    </select>
+
+    <label>Target Language:</label>
+    <select id="targetLang">
+        <option value="hi">Hindi</option>
+        <option value="en">English</option>
+        <option value="te">Telugu</option>
+        <option value="ta">Tamil</option>
+    </select>
+
+    <button onclick="translateText()">Translate</button>
+
+    <h3>Translated Text:</h3>
+    <textarea id="outputText" readonly></textarea>
+
+    <button onclick="copyText()">Copy Translated Text</button>
+</div>
+
+<script>
+    function translateText() {
+        let text = document.getElementById("inputText").value;
+        let source = document.getElementById("sourceLang").value;
+        let target = document.getElementById("targetLang").value;
+
+        if (text.trim() === "") {
+            alert("Please enter text to translate.");
+            return;
+        }
+
+        // AI-based free translation API (MyMemory)
+        let url = `https://api.mymemory.translated.net/get?q=${text}&langpair=${source}|${target}`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("outputText").value =
+                    data.responseData.translatedText;
+            })
+            .catch(error => {
+                document.getElementById("outputText").value = "Error: Unable to translate.";
+            });
+    }
+
+    function copyText() {
+        let output = document.getElementById("outputText");
+        output.select();
+        document.execCommand("copy");
+        alert("Translated text copied!");
+    }
+</script>
+
+</body>
+</html>
